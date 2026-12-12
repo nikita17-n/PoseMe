@@ -30,6 +30,22 @@ enum PoseIconType {
   check,
   poseMatch,
   search,
+  timer,
+  grid,
+  auto,
+  outline,
+  refresh,
+  share,
+  trash,
+  chevronDown,
+  chevronRight,
+  voice,
+  exposure,
+  save,
+  flashOff,
+  scene,
+  cloud,
+  info,
 }
 
 /// A single PoseMe line icon.
@@ -121,6 +137,38 @@ class _PoseIconPainter extends CustomPainter {
         _poseMatch(canvas, paint);
       case PoseIconType.search:
         _search(canvas, paint);
+      case PoseIconType.timer:
+        _timer(canvas, paint, fill);
+      case PoseIconType.grid:
+        _grid(canvas, paint);
+      case PoseIconType.auto:
+        _auto(canvas, paint, fill);
+      case PoseIconType.outline:
+        _outline(canvas, paint);
+      case PoseIconType.refresh:
+        _refresh(canvas, paint);
+      case PoseIconType.share:
+        _share(canvas, paint);
+      case PoseIconType.trash:
+        _trash(canvas, paint);
+      case PoseIconType.chevronDown:
+        _chevronDown(canvas, paint);
+      case PoseIconType.chevronRight:
+        _chevronRight(canvas, paint);
+      case PoseIconType.voice:
+        _voice(canvas, paint);
+      case PoseIconType.exposure:
+        _exposure(canvas, paint);
+      case PoseIconType.save:
+        _save(canvas, paint);
+      case PoseIconType.flashOff:
+        _flashOff(canvas, paint);
+      case PoseIconType.scene:
+        _scene(canvas, paint, fill);
+      case PoseIconType.cloud:
+        _cloud(canvas, paint);
+      case PoseIconType.info:
+        _info(canvas, paint, fill);
     }
   }
 
@@ -403,6 +451,261 @@ class _PoseIconPainter extends CustomPainter {
       ..moveTo(14, 14)
       ..lineTo(19.2, 19.2);
     canvas.drawPath(glass, paint);
+  }
+
+  void _timer(Canvas canvas, Paint paint, Paint fill) {
+    canvas.drawCircle(const Offset(12, 13.2), 6.6, paint);
+    final stem = Path()
+      ..moveTo(12, 6.6)
+      ..lineTo(12, 3.4)
+      ..moveTo(9.6, 2.8)
+      ..lineTo(14.4, 2.8);
+    canvas.drawPath(stem, paint);
+    final hands = Path()
+      ..moveTo(12, 9.6)
+      ..lineTo(12, 13.2)
+      ..lineTo(15, 14.8);
+    canvas.drawPath(hands, paint);
+    canvas.drawCircle(const Offset(12, 13.2), 0.9, fill);
+  }
+
+  void _grid(Canvas canvas, Paint paint) {
+    final frame = RRect.fromRectAndRadius(
+      const Rect.fromLTWH(3.6, 4.8, 16.8, 14.4),
+      const Radius.circular(2.4),
+    );
+    canvas.drawRRect(frame, paint);
+    final lines = Path()
+      ..moveTo(9.2, 4.8)
+      ..lineTo(9.2, 19.2)
+      ..moveTo(14.8, 4.8)
+      ..lineTo(14.8, 19.2)
+      ..moveTo(3.6, 9.6)
+      ..lineTo(20.4, 9.6)
+      ..moveTo(3.6, 14.4)
+      ..lineTo(20.4, 14.4);
+    canvas.drawPath(lines, paint);
+  }
+
+  void _auto(Canvas canvas, Paint paint, Paint fill) {
+    canvas.drawCircle(const Offset(12, 12), 8.4, paint);
+    final letter = Path()
+      ..moveTo(8.8, 16.2)
+      ..lineTo(12, 7.8)
+      ..lineTo(15.2, 16.2)
+      ..moveTo(10, 13.2)
+      ..lineTo(14, 13.2);
+    canvas.drawPath(letter, paint);
+    canvas.drawCircle(const Offset(18.6, 5.4), 1.1, fill);
+  }
+
+  void _outline(Canvas canvas, Paint paint) {
+    _dashedCircle(canvas, const Offset(12, 5), 2.3, paint);
+    _dashedLine(canvas, const Offset(12, 7.3), const Offset(12, 13.8), paint);
+    _dashedLine(canvas, const Offset(12, 9.6), const Offset(6.8, 11.4), paint);
+    _dashedLine(canvas, const Offset(12, 9.6), const Offset(17.2, 11.4), paint);
+    _dashedLine(canvas, const Offset(12, 13.8), const Offset(8.6, 20.4), paint);
+    _dashedLine(canvas, const Offset(12, 13.8), const Offset(15.6, 20.4), paint);
+  }
+
+  void _refresh(Canvas canvas, Paint paint) {
+    const center = Offset(12, 12);
+    const radius = 7.6;
+    const start = -math.pi * 0.30;
+    const sweep = math.pi * 1.58;
+    canvas.drawArc(
+      Rect.fromCircle(center: center, radius: radius),
+      start,
+      sweep,
+      false,
+      paint,
+    );
+    final end = start + sweep;
+    final tip = center + Offset(math.cos(end), math.sin(end)) * radius;
+    final tangent = Offset(-math.sin(end), math.cos(end));
+    final normal = Offset(math.cos(end), math.sin(end));
+    final arrow = Path()
+      ..moveTo(tip.dx - tangent.dx * 3.1 + normal.dx * 2.6,
+          tip.dy - tangent.dy * 3.1 + normal.dy * 2.6)
+      ..lineTo(tip.dx, tip.dy)
+      ..lineTo(tip.dx - tangent.dx * 3.1 - normal.dx * 2.6,
+          tip.dy - tangent.dy * 3.1 - normal.dy * 2.6);
+    canvas.drawPath(arrow, paint);
+  }
+
+  void _share(Canvas canvas, Paint paint) {
+    final tray = Path()
+      ..moveTo(8.8, 10)
+      ..lineTo(5.2, 10)
+      ..lineTo(5.2, 20)
+      ..lineTo(18.8, 20)
+      ..lineTo(18.8, 10)
+      ..lineTo(15.2, 10);
+    canvas.drawPath(tray, paint);
+    final arrow = Path()
+      ..moveTo(12, 15.4)
+      ..lineTo(12, 3.8)
+      ..moveTo(8.4, 7.4)
+      ..lineTo(12, 3.8)
+      ..lineTo(15.6, 7.4);
+    canvas.drawPath(arrow, paint);
+  }
+
+  void _trash(Canvas canvas, Paint paint) {
+    final path = Path()
+      ..moveTo(4.8, 7.2)
+      ..lineTo(19.2, 7.2)
+      ..moveTo(9.6, 7.2)
+      ..lineTo(9.6, 4.8)
+      ..lineTo(14.4, 4.8)
+      ..lineTo(14.4, 7.2)
+      ..moveTo(6.6, 7.2)
+      ..lineTo(7.4, 20.2)
+      ..lineTo(16.6, 20.2)
+      ..lineTo(17.4, 7.2)
+      ..moveTo(10.4, 10.6)
+      ..lineTo(10.8, 17)
+      ..moveTo(13.6, 10.6)
+      ..lineTo(13.2, 17);
+    canvas.drawPath(path, paint);
+  }
+
+  void _chevronDown(Canvas canvas, Paint paint) {
+    final path = Path()
+      ..moveTo(6.6, 9.4)
+      ..lineTo(12, 14.8)
+      ..lineTo(17.4, 9.4);
+    canvas.drawPath(path, paint);
+  }
+
+  void _chevronRight(Canvas canvas, Paint paint) {
+    final path = Path()
+      ..moveTo(9.4, 6.6)
+      ..lineTo(14.8, 12)
+      ..lineTo(9.4, 17.4);
+    canvas.drawPath(path, paint);
+  }
+
+  void _voice(Canvas canvas, Paint paint) {
+    final mic = RRect.fromRectAndRadius(
+      const Rect.fromLTWH(9.3, 3.4, 5.4, 9.6),
+      const Radius.circular(2.7),
+    );
+    canvas.drawRRect(mic, paint);
+    final stand = Path()
+      ..moveTo(7.4, 10.8)
+      ..arcToPoint(const Offset(16.6, 10.8), radius: const Radius.circular(4.6))
+      ..moveTo(12, 16.2)
+      ..lineTo(12, 20)
+      ..moveTo(9, 20)
+      ..lineTo(15, 20);
+    canvas.drawPath(stand, paint);
+  }
+
+  void _exposure(Canvas canvas, Paint paint) {
+    canvas.drawCircle(const Offset(12, 12), 4.3, paint);
+    for (var i = 0; i < 8; i++) {
+      final angle = i * math.pi / 4;
+      final inner = 12 + 6.4 * math.cos(angle);
+      final outer = 12 + 8.2 * math.cos(angle);
+      final path = Path()
+        ..moveTo(inner, 12 + 6.4 * math.sin(angle))
+        ..lineTo(outer, 12 + 8.2 * math.sin(angle));
+      canvas.drawPath(path, paint);
+    }
+  }
+
+  void _save(Canvas canvas, Paint paint) {
+    final path = Path()
+      ..moveTo(12, 3.8)
+      ..lineTo(12, 15.2)
+      ..moveTo(8.2, 11.4)
+      ..lineTo(12, 15.2)
+      ..lineTo(15.8, 11.4)
+      ..moveTo(5.2, 16.4)
+      ..lineTo(5.2, 20.2)
+      ..lineTo(18.8, 20.2)
+      ..lineTo(18.8, 16.4);
+    canvas.drawPath(path, paint);
+  }
+
+  void _flashOff(Canvas canvas, Paint paint) {
+    _flash(canvas, paint);
+    final slash = Path()
+      ..moveTo(4.6, 4.6)
+      ..lineTo(19.4, 19.4);
+    canvas.drawPath(slash, paint);
+  }
+
+  void _scene(Canvas canvas, Paint paint, Paint fill) {
+    final mountains = Path()
+      ..moveTo(3.4, 18.6)
+      ..lineTo(9.2, 9.2)
+      ..lineTo(13.1, 15.6)
+      ..lineTo(15.7, 11.4)
+      ..lineTo(20.6, 18.6)
+      ..close();
+    canvas.drawPath(mountains, paint);
+    canvas.drawCircle(const Offset(16.9, 6.9), 2.2, fill);
+  }
+
+  void _cloud(Canvas canvas, Paint paint) {
+    final path = Path()
+      ..moveTo(7.2, 18.4)
+      ..cubicTo(4.2, 18.4, 2.8, 16.4, 2.8, 14.2)
+      ..cubicTo(2.8, 11.8, 4.8, 10, 7.2, 10)
+      ..cubicTo(7.8, 7, 10, 5, 12.8, 5)
+      ..cubicTo(16, 5, 18.4, 7.4, 18.4, 10.6)
+      ..cubicTo(20.1, 11, 21.2, 12.5, 21.2, 14.2)
+      ..cubicTo(21.2, 16.4, 19.4, 18.4, 17, 18.4)
+      ..close();
+    canvas.drawPath(path, paint);
+  }
+
+  void _info(Canvas canvas, Paint paint, Paint fill) {
+    canvas.drawCircle(const Offset(12, 12), 8.4, paint);
+    final line = Path()
+      ..moveTo(12, 10.8)
+      ..lineTo(12, 16.6);
+    canvas.drawPath(line, paint);
+    canvas.drawCircle(const Offset(12, 8), 1, fill);
+  }
+
+  void _dashedLine(
+    Canvas canvas,
+    Offset from,
+    Offset to,
+    Paint paint, {
+    double dash = 2.1,
+    double gap = 2.3,
+  }) {
+    final distance = (to - from).distance;
+    if (distance <= 0) return;
+    final direction = (to - from) / distance;
+    var travelled = 0.0;
+    while (travelled < distance) {
+      final end = math.min(travelled + dash, distance);
+      canvas.drawLine(
+        from + direction * travelled,
+        from + direction * end,
+        paint,
+      );
+      travelled += dash + gap;
+    }
+  }
+
+  void _dashedCircle(Canvas canvas, Offset center, double radius, Paint paint) {
+    const segments = 9;
+    const sweep = math.pi * 2 / segments;
+    for (var i = 0; i < segments; i++) {
+      canvas.drawArc(
+        Rect.fromCircle(center: center, radius: radius),
+        i * sweep,
+        sweep * 0.62,
+        false,
+        paint,
+      );
+    }
   }
 
   @override

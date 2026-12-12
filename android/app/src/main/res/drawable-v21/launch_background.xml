@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- PoseMe splash background — warm cream -->
+<!-- PoseMe splash background — warm cream with centred bear mascot. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@color/poseme_cream" />
+    <item
+        android:drawable="@drawable/launch_mascot"
+        android:gravity="center" />
 </layer-list>

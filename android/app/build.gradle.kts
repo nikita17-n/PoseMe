@@ -6,7 +6,8 @@ plugins {
 
 android {
     namespace = "com.poseme.poseme"
-    compileSdk = flutter.compileSdkVersion
+    // permission_handler_android currently requires compiling against API 37.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

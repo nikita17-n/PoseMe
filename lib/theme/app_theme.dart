@@ -1,107 +1,139 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
-/// Centralized PoseMe palette — soft pastel pinks matching the reference design.
+/// The PoseMe brand palette from the supplied reference sheet.
 ///
-/// Every screen pulls colors from here so the pastel design stays consistent.
+/// The palette is deliberately small: four brand colours plus a handful of
+/// warm neutrals. Keeping every surface on this palette is what gives the app
+/// its calm, editorial feel.
 class AppColors {
   AppColors._();
 
-  // Primary pinks
-  static const Color primaryPink = Color(0xFFF4A9C0);   // #F4A9C0
-  static const Color brightRose = Color(0xFFEC75A0);    // #EC75A0
-  static const Color lightBlush = Color(0xFFFCE8EF);    // #FCE8EF
-  static const Color dustyRose = Color(0xFFD994AA);     // #D994AA
+  // Reference palette.
+  static const Color almondCream = Color(0xFFF5EADC);
+  static const Color blushPetal = Color(0xFFFFD7DB);
+  static const Color dustyRose = Color(0xFFE18498);
+  static const Color espressoBrown = Color(0xFF402E2A);
 
-  // Backgrounds
-  static const Color background = Color(0xFFFFF7F9);    // #FFF7F9
-  static const Color white = Color(0xFFFFFFFF);         // #FFFFFF
-  static const Color softLavender = Color(0xFFE9DFF2);  // #E9DFF2
+  // Warm supporting neutrals derived from the reference palette.
+  static const Color white = Color(0xFFFFFFFF);
+  static const Color creamDeep = Color(0xFFEADBC8);
+  static const Color roseDeep = Color(0xFFC96B82);
+  static const Color mutedBrown = Color(0xFF8C756C);
+  static const Color hairline = Color(0xFFE9D8CE);
+  static const Color cardShadow = Color(0x1A402E2A);
+  static const Color scrim = Color(0x8A2A1F1C);
 
-  // Text
-  static const Color text = Color(0xFF49343F);          // #49343F
-  static const Color secondaryText = Color(0xFF9B8490); // #9B8490
+  // Glass surfaces.
+  static const Color glassLight = Color(0x52FFF9F3);
+  static const Color glassBorder = Color(0x80FFFFFF);
+  static const Color glassDark = Color(0x661E1512);
 
-  // Semantic
-  static const Color hairline = Color(0xFFF3E4E4);
-  static const Color cardShadow = Color(0x14EC75A0);
+  // Backwards-compatible aliases used by the original screens. They now
+  // resolve to the new palette so old and new surfaces stay consistent.
+  static const Color primaryPink = dustyRose;
+  static const Color brightRose = dustyRose;
+  static const Color lightBlush = blushPetal;
+  static const Color background = almondCream;
+  static const Color softLavender = blushPetal;
+  static const Color text = espressoBrown;
+  static const Color secondaryText = mutedBrown;
 }
 
-/// Shared spacing / sizing values.
+/// Shared spacing / sizing values on a 4-and-8 point rhythm.
 class AppDimens {
   AppDimens._();
 
-  static const double radiusCard = 20;
-  static const double radiusImage = 24;
-  static const double radiusButton = 16;
+  static const double space1 = 4;
+  static const double space2 = 8;
+  static const double space3 = 12;
+  static const double space4 = 16;
+  static const double space5 = 20;
+  static const double space6 = 24;
+  static const double space8 = 32;
+  static const double space10 = 40;
+
+  static const double radiusCard = 24;
+  static const double radiusImage = 28;
+  static const double radiusButton = 18;
   static const double radiusChip = 999;
 
   static const double screenPadding = 20;
   static const double sectionGap = 24;
+  static const double minTouchTarget = 44;
 }
 
-/// Centralized text styles.
+/// Centralised text styles. Plus Jakarta Sans is bundled with the app so
+/// typography is identical on every device and works offline.
 class AppTextStyles {
   AppTextStyles._();
 
-  static const String _serif = 'serif';
+  static const String fontFamily = 'PlusJakartaSans';
 
   static const TextStyle display = TextStyle(
-    fontFamily: _serif,
+    fontFamily: fontFamily,
     fontSize: 30,
-    fontWeight: FontWeight.w600,
-    color: AppColors.text,
-    height: 1.2,
-    letterSpacing: -0.4,
+    fontWeight: FontWeight.w700,
+    color: AppColors.espressoBrown,
+    height: 1.18,
+    letterSpacing: -0.6,
   );
 
   static const TextStyle heading = TextStyle(
-    fontFamily: _serif,
+    fontFamily: fontFamily,
     fontSize: 24,
-    fontWeight: FontWeight.w600,
-    color: AppColors.text,
-    height: 1.25,
+    fontWeight: FontWeight.w700,
+    color: AppColors.espressoBrown,
+    height: 1.24,
+    letterSpacing: -0.35,
   );
 
   static const TextStyle title = TextStyle(
-    fontFamily: _serif,
+    fontFamily: fontFamily,
     fontSize: 18,
     fontWeight: FontWeight.w600,
-    color: AppColors.text,
+    color: AppColors.espressoBrown,
     height: 1.3,
+    letterSpacing: -0.2,
   );
 
   static const TextStyle body = TextStyle(
+    fontFamily: fontFamily,
     fontSize: 14,
     fontWeight: FontWeight.w400,
-    color: AppColors.secondaryText,
+    color: AppColors.mutedBrown,
     height: 1.5,
   );
 
   static const TextStyle bodyStrong = TextStyle(
+    fontFamily: fontFamily,
     fontSize: 14,
-    fontWeight: FontWeight.w500,
-    color: AppColors.text,
-    height: 1.5,
+    fontWeight: FontWeight.w600,
+    color: AppColors.espressoBrown,
+    height: 1.45,
   );
 
   static const TextStyle button = TextStyle(
+    fontFamily: fontFamily,
     fontSize: 15,
     fontWeight: FontWeight.w600,
     color: AppColors.white,
-    letterSpacing: 0.2,
+    letterSpacing: 0.1,
   );
 
   static const TextStyle label = TextStyle(
+    fontFamily: fontFamily,
     fontSize: 11,
-    fontWeight: FontWeight.w600,
-    color: AppColors.brightRose,
-    letterSpacing: 0.8,
+    fontWeight: FontWeight.w700,
+    color: AppColors.dustyRose,
+    letterSpacing: 1.1,
   );
 
   static const TextStyle caption = TextStyle(
+    fontFamily: fontFamily,
     fontSize: 12,
     fontWeight: FontWeight.w400,
-    color: AppColors.secondaryText,
+    color: AppColors.mutedBrown,
     height: 1.4,
   );
 }
@@ -111,42 +143,130 @@ class AppTheme {
   AppTheme._();
 
   static ThemeData get light {
-    final base = ThemeData.light(useMaterial3: true);
+    const scheme = ColorScheme.light(
+      primary: AppColors.dustyRose,
+      onPrimary: AppColors.white,
+      primaryContainer: AppColors.blushPetal,
+      onPrimaryContainer: AppColors.espressoBrown,
+      secondary: AppColors.espressoBrown,
+      onSecondary: AppColors.almondCream,
+      secondaryContainer: AppColors.blushPetal,
+      onSecondaryContainer: AppColors.espressoBrown,
+      surface: AppColors.white,
+      onSurface: AppColors.espressoBrown,
+      surfaceContainerHighest: AppColors.blushPetal,
+      outline: AppColors.hairline,
+      outlineVariant: AppColors.creamDeep,
+      error: Color(0xFFB3261E),
+      onError: AppColors.white,
+    );
+
+    final base = ThemeData(
+      useMaterial3: true,
+      fontFamily: AppTextStyles.fontFamily,
+      scaffoldBackgroundColor: AppColors.almondCream,
+      colorScheme: scheme,
+    );
 
     return base.copyWith(
-      scaffoldBackgroundColor: AppColors.background,
-      colorScheme: base.colorScheme.copyWith(
-        primary: AppColors.primaryPink,
-        onPrimary: AppColors.white,
-        secondary: AppColors.brightRose,
-        onSecondary: AppColors.white,
-        surface: AppColors.white,
-        onSurface: AppColors.text,
-        error: AppColors.dustyRose,
+      textTheme: base.textTheme.apply(
+        fontFamily: AppTextStyles.fontFamily,
+        bodyColor: AppColors.espressoBrown,
+        displayColor: AppColors.espressoBrown,
       ),
       appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.background,
+        backgroundColor: AppColors.almondCream,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
-        iconTheme: IconThemeData(color: AppColors.text),
+        iconTheme: IconThemeData(color: AppColors.espressoBrown),
         titleTextStyle: TextStyle(
-          fontFamily: 'serif',
+          fontFamily: AppTextStyles.fontFamily,
           fontSize: 20,
-          fontWeight: FontWeight.w600,
-          color: AppColors.text,
+          fontWeight: FontWeight.w700,
+          color: AppColors.espressoBrown,
+          letterSpacing: -0.2,
         ),
+        systemOverlayStyle: SystemUiOverlayStyle.dark,
       ),
       dividerTheme: const DividerThemeData(
         color: AppColors.hairline,
         thickness: 1,
         space: 1,
       ),
-      snackBarTheme: const SnackBarThemeData(
-        backgroundColor: AppColors.text,
-        contentTextStyle: TextStyle(color: AppColors.white),
+      snackBarTheme: SnackBarThemeData(
+        backgroundColor: AppColors.espressoBrown,
+        contentTextStyle: const TextStyle(
+          fontFamily: AppTextStyles.fontFamily,
+          color: AppColors.almondCream,
+          fontSize: 13.5,
+          fontWeight: FontWeight.w500,
+        ),
         behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
+        insetPadding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+      ),
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? AppColors.white
+              : AppColors.creamDeep,
+        ),
+        trackColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? AppColors.dustyRose
+              : AppColors.blushPetal,
+        ),
+        trackOutlineColor: WidgetStateProperty.all(Colors.transparent),
+      ),
+      sliderTheme: SliderThemeData(
+        activeTrackColor: AppColors.dustyRose,
+        inactiveTrackColor: AppColors.blushPetal,
+        thumbColor: AppColors.dustyRose,
+        overlayColor: AppColors.dustyRose.withValues(alpha: 0.12),
+        trackHeight: 4,
+      ),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(
+        color: AppColors.dustyRose,
+        linearTrackColor: AppColors.blushPetal,
+      ),
+      bottomSheetTheme: const BottomSheetThemeData(
+        backgroundColor: AppColors.almondCream,
+        surfaceTintColor: Colors.transparent,
+        modalBackgroundColor: AppColors.almondCream,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        ),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: AppColors.almondCream,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(24),
+        ),
+        titleTextStyle: AppTextStyles.title,
+        contentTextStyle: AppTextStyles.body,
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: AppColors.dustyRose,
+          foregroundColor: AppColors.white,
+          minimumSize: const Size(44, 52),
+          textStyle: AppTextStyles.button,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppDimens.radiusButton),
+          ),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: AppColors.dustyRose,
+          textStyle: AppTextStyles.bodyStrong.copyWith(color: AppColors.dustyRose),
+          minimumSize: const Size(44, 44),
+        ),
       ),
     );
   }
