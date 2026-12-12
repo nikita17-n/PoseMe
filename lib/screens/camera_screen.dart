@@ -5,6 +5,7 @@ import 'dart:math' as math;
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:google_mlkit_image_labeling/google_mlkit_image_labeling.dart'
     show InputImage;
 
@@ -522,7 +523,7 @@ class _CameraScreenState extends State<CameraScreen>
   // -------------------------------- capture --------------------------------
 
   Future<void> _onShutter() async {
-    if (_capturing || _refiningScene) return;
+    if (_capturing || _refiningScene || _countdown != null) return;
     final seconds = widget.settings.timerSeconds;
     if (seconds > 0) {
       for (var value = seconds; value > 0; value--) {
@@ -1753,8 +1754,8 @@ class _CameraScreenState extends State<CameraScreen>
                   ),
                 ),
                 TextButton(
-                  onPressed: () => unawaited(_openSettings()),
-                  child: const Text('Open settings'),
+                  onPressed: () => unawaited(openAppSettings()),
+                  child: const Text('Open device settings'),
                 ),
               ],
             ),

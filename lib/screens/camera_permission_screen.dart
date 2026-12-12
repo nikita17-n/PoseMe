@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -19,13 +21,50 @@ class CameraPermissionScreen extends StatefulWidget {
 
 enum _PermissionState { checking, denied, permanent, granted, error }
 
-class _CameraPermissionScreenState extends State<CameraPermissionScreen> {
+class _CameraPermissionScreenState extends State<CameraPermissionScreen>
+    with WidgetsBindingObserver {
   _PermissionState _state = _PermissionState.checking;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) => _check());
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed &&
+        _state != _PermissionState.granted &&
+        _state != _PermissionState.checking) {
+      unawaited(_refreshStatus());
+    }
+  }
+
+  /// Re-reads the permission after the user returns from system Settings.
+  /// Unlike [_check] this never triggers a new permission prompt.
+  Future<void> _refreshStatus() async {
+    try {
+      final status = await Permission.camera.status;
+      if (status.isGranted || status.isLimited) {
+        _grant();
+        return;
+      }
+      if (!mounted) return;
+      setState(() {
+        _state = status.isPermanentlyDenied
+            ? _PermissionState.permanent
+            : _PermissionState.denied;
+      });
+    } catch (_) {
+      if (mounted) setState(() => _state = _PermissionState.error);
+    }
   }
 
   Future<void> _check() async {

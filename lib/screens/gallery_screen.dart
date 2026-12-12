@@ -64,8 +64,14 @@ class _GalleryScreenState extends State<GalleryScreen> {
             );
           }
           if (photos.isEmpty) {
-            return _EmptyGallery(onOpenCamera: widget.onOpenCamera);
+            return _EmptyGallery(
+              onOpenCamera: widget.onOpenCamera,
+              error: widget.gallery.lastError,
+            );
           }
+          final savedCount = photos
+              .where((photo) => photo.savedToGallery)
+              .length;
           return Column(
             children: [
               Padding(
@@ -84,7 +90,11 @@ class _GalleryScreenState extends State<GalleryScreen> {
                     ),
                     const SizedBox(width: 5),
                     Text(
-                      'also in Photos',
+                      savedCount == photos.length
+                          ? 'also in Photos'
+                          : savedCount == 0
+                          ? 'saved in PoseMe'
+                          : '$savedCount of ${photos.length} in Photos',
                       style: AppTextStyles.caption.copyWith(fontSize: 11),
                     ),
                   ],
@@ -207,8 +217,9 @@ class _PhotoTile extends StatelessWidget {
 
 class _EmptyGallery extends StatelessWidget {
   final VoidCallback? onOpenCamera;
+  final String? error;
 
-  const _EmptyGallery({this.onOpenCamera});
+  const _EmptyGallery({this.onOpenCamera, this.error});
 
   @override
   Widget build(BuildContext context) {
@@ -219,6 +230,16 @@ class _EmptyGallery extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             const BearMascot(size: 168),
+            if (error != null) ...[
+              const SizedBox(height: 14),
+              Text(
+                error!,
+                textAlign: TextAlign.center,
+                style: AppTextStyles.caption.copyWith(
+                  color: AppColors.dustyRose,
+                ),
+              ),
+            ],
             const SizedBox(height: 16),
             Text(
               'Your poses will live here',
